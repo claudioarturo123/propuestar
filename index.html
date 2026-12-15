@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>POSTEOZ · Era Propuestar</title>
+<meta name="claude:search" content="Dashboard móvil de ventas para una agencia de redes sociales: pipeline de clientes de Instagram, propuestas por crear y atrasadas, seguimientos, MRR y metas. Cada cuenta tiene un botón que abre su Instagram. Estilo naranjo, parecido a un mini CRM.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff8f1;--card:#fff;--tx:#2b1b0e;--mut:#8a7360;--bd:#f1dfcd;--or:#f97316;--or2:#ea580c;--orx:#fff;--soft:#ffedd9;--ok:#16a34a;--bad:#dc2626;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110c;--card:#231a12;--tx:#fbefe3;--mut:#b09a85;--bd:#3a2b1d;--or:#fb923c;--or2:#f97316;--orx:#1a0f05;--soft:#3a2511;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#17110c;--card:#231a12;--tx:#fbefe3;--mut:#b09a85;--bd:#3a2b1d;--or:#fb923c;--or2:#f97316;--orx:#1a0f05;--soft:#3a2511;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--or2);z-index:20}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--or2);color:#fff;padding:12px 16px;z-index:10;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:18px;letter-spacing:.3px}header small{opacity:.9;font-size:12px;text-align:right}
+main{padding:14px 14px 100px;max-width:680px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:10px 4px;font:inherit;font-size:12px}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--or2);font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.k small{color:var(--mut);font-size:12px}.k div{font-size:22px;font-weight:700;margin-top:2px}
+.k.or{background:var(--or);color:var(--orx);border-color:var(--or)}.k.or small{color:var(--orx);opacity:.85}
+h2{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--or2);margin:20px 2px 8px}
+.bar{height:10px;background:var(--soft);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);border-radius:8px}
+.focus{background:var(--soft);border:1px solid var(--or);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:6px 12px}
+.li{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--bd)}.li:last-child{border:0}
+.li b{color:var(--or2)}
+.st{padding:8px 0}.st .t{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.c.done{opacity:.55}.c.done .u{text-decoration:line-through}
+.top{display:flex;align-items:center;gap:10px}
+.top input{width:24px;height:24px;accent-color:var(--or2);flex:none}
+.u{font-weight:600;word-break:break-all;flex:1}
+.tag{display:inline-block;background:var(--soft);color:var(--or2);font-size:12px;padding:2px 8px;border-radius:10px;margin:6px 6px 0 0;font-weight:600}
+.tag.bad{background:#fee2e2;color:var(--bad)}
+.obs{color:var(--mut);font-size:13px;margin-top:4px}
+.btns{display:flex;gap:8px;margin-top:10px}
+a.ig{flex:1;text-align:center;background:var(--or);color:var(--orx);text-decoration:none;font-weight:700;padding:12px;border-radius:10px}
+a.ig.sm{padding:6px 12px;flex:none;font-size:13px}
+button.n{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:0 14px;font:inherit}
+textarea,input[type=search],input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+textarea{margin-top:8px;min-height:90px;resize:vertical}
+.chips{display:flex;gap:6px;margin:8px 0 12px;overflow-x:auto;padding-bottom:4px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:6px 12px;font:inherit;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--or2);color:#fff;border-color:var(--or2)}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+.add{display:flex;gap:8px;margin-top:6px}.add button{background:var(--or2);color:#fff;border:0;border-radius:10px;padding:0 16px;font:inherit;font-weight:700}
+.note{color:var(--mut);font-size:12px;margin-top:14px;text-align:center}
+button.go{flex:1;background:var(--soft);color:var(--or2);border:1px solid var(--or);border-radius:10px;padding:11px;font:inherit;font-weight:700}
+.toast{position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px 14px;border-radius:12px;z-index:30;font-size:14px;text-align:center}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#ea580c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="POSTEOZ">
+</head>
+<body>
+<header><b>POSTEOZ · Era propuestar</b><small id="hd"></small></header>
+<main id="app"></main>
+<nav>
+  <button data-v="hoy" class="on"><span>📊</span>Hoy</button>
+  <button data-v="prop"><span>✍️</span>Propuestas</button>
+  <button data-v="cli"><span>👥</span>Clientes</button>
+</nav>
+<script>
+var AJ={base:50000,meta:1000000,metaSem:50,segDias:3,plazo:1};
+var ETAPAS=["Por crear propuesta","Lista para contactar","Pendiente","En conversación","Activo","No interesado","Sin respuesta"];
+// ig, ciudad, canal, estado, agregado, ultimo, valor, obs
+var D=[
+["@cimahaus","","WSP","Pendiente","2026-11-24","2026-11-24",0,"Están corriendo anuncios, todo muy descuidado."],
+["@lauesteticaintegral7","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@laura_estetica_integral","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@cvtransporte","","WSP","No interesado","2026-11-24","2026-11-24",0,""],
+["@arviconstrucciones","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@deckolucri.cl","","WSP","Pendiente","2026-11-24","2026-11-24",0,""],
+["@remo.delacionesgonzalez","","WSP","Por crear propuesta","2026-12-01","",0,"Están corriendo anuncios."],
+["@serviciosvioybeg","","WSP","Por crear propuesta","2026-12-01","",0,"Están corriendo anuncios."],
+["@maspaciobodegas","","WSP","Por crear propuesta","2026-12-01","",0,"Están corriendo anuncios."],
+["@carpasmarin","","WSP","Pendiente","2026-11-24","2026-11-24",0,""],
+["@fosasaustral","","WSP","Por crear propuesta","2026-12-01","",0,"Están corriendo anuncios."],
+["@construccion_dyc","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@transportes_orrego","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@cerrajerojorgemeneses","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@maquinaria_enarriendo","","WSP","Pendiente","2026-11-24","2026-11-24",0,""],
+["@toldosvelasos","","WSP","Por crear propuesta","2026-12-01","",0,"Están corriendo anuncios."],
+["@cierres_plegables","","WSP","Por crear propuesta","2026-12-01","",0,"Están corriendo anuncios."],
+["@maucoambienta","","WSP","Por crear propuesta","2026-12-01","",0,"Están corriendo anuncios."],
+["@servisold","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@leiparts","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@climapro.regional","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@ingenovaresolucion.cl","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@itaconstrucciones","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@fullfreno","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@centrodelsueno.ccp","","WSP","Por crear propuesta","2026-12-01","",0,""],
+["@happy.bigotes","Temuco","WSP","Por crear propuesta","2026-12-01","",0,""]
+].map(function(r){return{ig:r[0],ciudad:r[1],canal:r[2],estado:r[3],ag:r[4],ult:r[5],val:r[6],obs:r[7]}});
+
+var st={done:{},notes:{},extra:[]},view="hoy",pf="faltan",cf="Todos",open={},q="";
+try{var s=localStorage.getItem("posteoz-v2");if(s)st=Object.assign(st,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem("posteoz-v2",JSON.stringify(st))}catch(e){}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function clp(n){return "$"+Math.round(n).toLocaleString("es-CL")}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function dt(s){return s?new Date(s+"T00:00:00"):null}
+function days(a,b){return Math.round((b-a)/864e5)}
+function rows(){return D.concat(st.extra.map(function(u){return{ig:u,ciudad:"",canal:"",estado:"Por crear propuesta",ag:today().toISOString().slice(0,10),ult:"",val:0,obs:""}}))}
+function ig(u){return '<a class="ig" href="https://www.instagram.com/'+encodeURIComponent(u.replace("@",""))+'/" target="_blank" rel="noopener">Abrir Instagram</a>'}
+function igs(u){return '<a class="ig sm" href="https://www.instagram.com/'+encodeURIComponent(u.replace("@",""))+'/" target="_blank" rel="noopener">IG</a>'}
+function atraso(r){if(r.estado!==ETAPAS[0]||!r.ag)return 0;var a=days(dt(r.ag),today())-AJ.plazo;return a>0?a:0}
+function seg(r){if(r.estado!=="Pendiente"&&r.estado!=="En conversación")return null;return r.ult?new Date(dt(r.ult).getTime()+AJ.segDias*864e5):null}
+
+function vHoy(){
+  var R=rows(),T=today(),c={};ETAPAS.forEach(function(e){c[e]=R.filter(function(r){return r.estado===e}).length});
+  var act=R.filter(function(r){return r.estado==="Activo"});
+  var mrr=act.reduce(function(s,r){return s+(r.val||AJ.base)},0),n=act.length,tot=R.length;
+  var atr=R.filter(function(r){return atraso(r)>0}).sort(function(a,b){return atraso(b)-atraso(a)});
+  var sAtr=R.filter(function(r){var f=seg(r);return f&&f<T}).length,sHoy=R.filter(function(r){var f=seg(r);return f&&f.getTime()===T.getTime()}).length;
+  var lun=new Date(T.getTime()-((T.getDay()+6)%7)*864e5),dom=new Date(lun.getTime()+6*864e5);
+  var sem=R.filter(function(r){var u=dt(r.ult);return u&&u>=lun&&u<=dom}).length;
+  var cont=tot-c[ETAPAS[0]]-c[ETAPAS[1]],resp=c["En conversación"]+c["Activo"]+c["No interesado"];
+  var pct=function(a,b){return b?Math.round(a/b*100)+"%":"0%"};
+  var foco=atr.length?atr.length+" propuesta(s) atrasada(s): envíalas HOY, no pierdas la oportunidad.":sAtr?sAtr+" seguimiento(s) atrasado(s): escríbeles.":sHoy?sHoy+" seguimiento(s) para hoy.":c[ETAPAS[1]]?c[ETAPAS[1]]+" propuesta(s) lista(s): envía el mensaje en frío.":"Todo al día. ¡Agrega más empresas!";
+  var h='<div class="grid"><div class="k or"><small>MRR (ingreso mensual)</small><div>'+clp(mrr)+'</div></div><div class="k"><small>Clientes activos</small><div>'+n+'</div></div><div class="k"><small>Ticket promedio</small><div>'+clp(n?mrr/n:0)+'</div></div><div class="k"><small>Proyección anual</small><div>'+clp(mrr*12)+'</div></div></div>';
+  var p=Math.min(mrr/AJ.meta,1);
+  h+='<div class="k" style="margin-top:10px"><small>Meta MRR '+clp(AJ.meta)+' · '+Math.round(mrr/AJ.meta*100)+'%</small><div class="bar" style="margin-top:8px"><i style="width:'+p*100+'%"></i></div></div>';
+  h+='<div class="focus">🎯 '+esc(foco)+'</div>';
+  h+='<h2>Hoy</h2><div class="box">'+
+   '<div class="li"><span>Propuestas atrasadas (plazo '+AJ.plazo+' día)</span><b>'+atr.length+'</b></div>'+
+   '<div class="li"><span>Seguimientos atrasados</span><b>'+sAtr+'</b></div>'+
+   '<div class="li"><span>Seguimientos para hoy</span><b>'+sHoy+'</b></div>'+
+   '<div class="li"><span>Contactos esta semana (meta '+AJ.metaSem+')</span><b>'+sem+'</b></div>'+
+   '<div class="li"><span>Propuestas listas para enviar</span><b>'+c[ETAPAS[1]]+'</b></div>'+
+   '<div class="li"><span>Propuestas por crear</span><b>'+c[ETAPAS[0]]+'</b></div></div>';
+  h+='<h2>Pipeline</h2><div class="box">';
+  ETAPAS.forEach(function(e){h+='<div class="st"><div class="t"><span>'+e+'</span><b>'+c[e]+' · '+pct(c[e],tot)+'</b></div><div class="bar"><i style="width:'+(tot?c[e]/tot*100:0)+'%"></i></div></div>'});
+  h+='<div class="li"><span>Total</span><b>'+tot+'</b></div></div>';
+  h+='<h2>Conversión</h2><div class="box"><div class="li"><span>Contactados</span><b>'+cont+'</b></div><div class="li"><span>Respondieron</span><b>'+resp+'</b></div><div class="li"><span>Tasa de respuesta</span><b>'+pct(resp,cont)+'</b></div><div class="li"><span>Tasa de cierre</span><b>'+pct(c["Activo"],cont)+'</b></div></div>';
+  h+='<h2>Propuestas atrasadas</h2>';
+  if(!atr.length)h+='<div class="empty">Sin propuestas atrasadas. ¡Bien!</div>';
+  else{h+='<div class="box">';atr.slice(0,10).forEach(function(r){h+='<div class="li" style="align-items:center"><span><b style="color:var(--tx)">'+esc(r.ig)+'</b><br><small style="color:var(--bad)">'+atraso(r)+' días de atraso</small></span>'+igs(r.ig)+'</div>'});
+    h+='</div><div class="note">'+(atr.length>10?"Mostrando 10 de "+atr.length+". Ve a Propuestas para ver todas.":"Total: "+atr.length+".")+'</div>'}
+  return h;
+}
+function vProp(){
+  var R=rows().filter(function(r){return r.estado===ETAPAS[0]});
+  var n=R.filter(function(r){return st.done[r.ig]}).length;
+  var h='<div class="k"><small>'+(R.length-n)+' por hacer · '+n+' listas de '+R.length+'</small><div class="bar" style="margin-top:8px"><i style="width:'+(R.length?n/R.length*100:0)+'%"></i></div></div>';
+  h+='<div style="margin-top:10px"><input type="search" id="q" placeholder="Buscar cuenta…" value="'+esc(q)+'"></div><div class="chips">';
+  [["todas","Todas"],["faltan","Faltan"],["ads","Con anuncios"],["listas","Listas"]].forEach(function(f){h+='<button class="chip'+(pf===f[0]?" on":"")+'" data-pf="'+f[0]+'">'+f[1]+'</button>'});
+  h+='</div><div id="pl"></div><div class="add"><input type="text" id="nw" placeholder="@nueva_cuenta"><button id="addb">Agregar</button></div>';
+  return h;
+}
+function lProp(){
+  var ql=q.toLowerCase().replace("@",""),h="";
+  rows().filter(function(r){return r.estado===ETAPAS[0]}).forEach(function(r){
+    var u=r.ig,d=!!st.done[u],ad=/anuncios/i.test(r.obs);
+    if(ql&&u.toLowerCase().indexOf(ql)<0)return;
+    if(pf==="faltan"&&d)return;if(pf==="listas"&&!d)return;if(pf==="ads"&&!ad)return;
+    var a=atraso(r);
+    h+='<div class="c'+(d?" done":"")+'"><div class="top"><input type="checkbox" data-d="'+esc(u)+'"'+(d?" checked":"")+'><span class="u">'+esc(u)+'</span></div>';
+    if(a&&!d)h+='<span class="tag bad">'+a+' días de atraso</span>';
+    if(ad)h+='<span class="tag">Con anuncios</span>';
+    if(r.ciudad)h+='<span class="tag">'+esc(r.ciudad)+'</span>';
+    if(r.obs&&!ad)h+='<div class="obs">'+esc(r.obs)+'</div>';
+    if(st.notes[u]&&!open[u])h+='<div class="obs">📝 '+esc(st.notes[u]).slice(0,90)+'</div>';
+    h+='<div class="btns">'+ig(u)+'<button class="n" data-n="'+esc(u)+'">Notas</button></div>';
+    if(r.row&&MC)h+='<div class="btns"><button class="go" data-go="'+esc(u)+'">✅ Pasar a Lista para contactar</button></div>';
+    if(open[u])h+='<textarea data-t="'+esc(u)+'" placeholder="Ideas para la propuesta…">'+esc(st.notes[u]||"")+'</textarea>';
+    h+='</div>';
+  });
+  return h||'<div class="empty">Nada por aquí 🎉</div>';
+}
+function vCli(){
+  var h='<div class="chips">';
+  ["Todos"].concat(ETAPAS).forEach(function(e){h+='<button class="chip'+(cf===e?" on":"")+'" data-cf="'+e+'">'+e+'</button>'});
+  h+='</div>';var any=false;
+  rows().forEach(function(r){
+    if(cf!=="Todos"&&r.estado!==cf)return;any=true;
+    h+='<div class="c"><div class="top"><span class="u">'+esc(r.ig)+'</span></div><span class="tag">'+esc(r.estado)+'</span>';
+    if(r.ciudad)h+='<span class="tag">'+esc(r.ciudad)+'</span>';
+    var f=seg(r);if(f)h+='<span class="tag'+(f<today()?" bad":"")+'">Seguimiento '+f.toLocaleDateString("es-CL")+'</span>';
+    if(r.obs)h+='<div class="obs">'+esc(r.obs)+'</div>';
+    h+='<div class="btns">'+ig(r.ig)+'</div></div>';
+  });
+  return h+(any?"":'<div class="empty">Sin clientes en esta etapa.</div>');
+}
+function render(){
+  document.getElementById("hd").innerHTML=today().toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})+"<br>"+esc(live);
+  document.getElementById("app").innerHTML=view==="hoy"?vHoy():view==="prop"?vProp():vCli();
+  if(view==="prop")document.getElementById("pl").innerHTML=lProp();
+  document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===view)});
+}
+document.addEventListener("click",function(e){
+  var t=e.target,g=function(a){return t.getAttribute&&t.getAttribute(a)};
+  var nb=t.closest&&t.closest("nav button");if(nb){view=nb.getAttribute("data-v");render();window.scrollTo(0,0);return}
+  if(g("data-pf")){pf=g("data-pf");render();return}
+  if(g("data-cf")){cf=g("data-cf");render();return}
+  if(g("data-n")){var k=g("data-n");open[k]=!open[k];document.getElementById("pl").innerHTML=lProp();return}
+  if(g("data-go")){promote(g("data-go"),t);return}
+  if(t.id==="addb"){var i=document.getElementById("nw"),v=i.value.trim();if(!v)return;if(v[0]!=="@")v="@"+v;
+    if(!rows().some(function(r){return r.ig===v})){st.extra.push(v);save()}render()}
+});
+document.addEventListener("change",function(e){var d=e.target.getAttribute&&e.target.getAttribute("data-d");if(d){st.done[d]=e.target.checked;save();render()}});
+document.addEventListener("input",function(e){var t=e.target;
+  if(t.getAttribute&&t.getAttribute("data-t")){st.notes[t.getAttribute("data-t")]=t.value;save()}
+  if(t.id==="q"){q=t.value;document.getElementById("pl").innerHTML=lProp()}});
+var SID="1iT82qJoG-Oev1YPtc7vrxZswfoa-NcTJFiiBVMQEtbA",SRV="Google Sheets",live="Copia del Excel · 15 dic";
+function pd(s){var m=/^(\d{1,2})-(\d{1,2})-(\d{4})$/.exec(String(s||"").trim());return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):""}
+function pn(s){var n=parseFloat(String(s==null?"":s).replace(/[^0-9.-]/g,""));return isNaN(n)?0:n}
+function vals(res){var p=res&&res.payload;if(typeof p==="string"){try{p=JSON.parse(p)}catch(e){p=null}}return p&&p.values?p.values:null}
+function soft(){var a=document.activeElement;if(a&&(a.tagName==="TEXTAREA"||(a.tagName==="INPUT"&&a.type!=="checkbox")))return;render()}
+function errMsg(c){return c==="needs_reauth"?"Reconecta Google Sheets en Ajustes → Conectores":c==="server_not_connected"?"Google Sheets no está conectado":c==="not_in_manifest"||c==="approval_required"||c==="blocked_by_policy"?"Permiso de Google Sheets no concedido":"No se pudo leer el Sheet"}
+function fail(e){live="Copia del Excel · "+errMsg(e&&e.code);soft()}
+var MC=null,busy=false,GO="✅ Pasar a Lista para contactar";
+function toast(m){var o=document.querySelector(".toast");if(o)o.remove();var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},4500)}
+function wErr(e){var c=e&&e.code;return c==="approval_required"||c==="not_in_manifest"||c==="blocked_by_policy"?"Falta el permiso para escribir en Google Sheets":c==="needs_reauth"||c==="server_not_connected"?"Reconecta Google Sheets en Ajustes → Conectores":"No se pudo guardar. Revisa el Sheet antes de reintentar"}
+function promote(u,btn){
+  var r=rows().filter(function(x){return x.ig===u})[0];
+  if(!MC||!r||!r.row||busy)return;
+  if(btn.getAttribute("data-c")!=="1"){btn.setAttribute("data-c","1");btn.textContent="Toca otra vez para confirmar";setTimeout(function(){btn.setAttribute("data-c","0");btn.textContent=GO},4000);return}
+  busy=true;btn.textContent="Guardando…";
+  var rg="Clientes!A"+r.row+":E"+r.row,cel="Clientes!E"+r.row;
+  MC.callTool(SRV,"get_values",{spreadsheetId:SID,range:rg},{cache:{staleTime:0}}).then(function(res){
+    var v=(vals(res)||[])[0]||[];
+    if(String(v[0]||"").trim()!==u||v[4]!=="Por crear propuesta"){toast("La fila cambió en el Sheet. Actualizando…");MC.invalidate(SRV,"get_values").catch(function(){});return null}
+    return MC.callTool(SRV,"update_values",{spreadsheetId:SID,range:cel,values:[["Lista para contactar"]]}).then(function(){
+      return MC.callTool(SRV,"get_values",{spreadsheetId:SID,range:cel},{cache:{staleTime:0}})}).then(function(chk){
+      var w=(vals(chk)||[[""]])[0][0];
+      if(w==="Lista para contactar"){r.estado=w;toast(u+" pasó a Lista para contactar");MC.invalidate(SRV,"get_values").catch(function(){})}
+      else toast("No pude confirmar el cambio. Revisa el Sheet")})
+  }).catch(function(e){toast(wErr(e))}).then(function(){busy=false;soft()});
+}
+function startLive(mcp){MC=mcp;
+  mcp.watchTool(SRV,"get_values",{spreadsheetId:SID,range:"Clientes!A2:K1000"},function(ev){
+    if(ev.type!=="data"){fail(ev.error);return}
+    var v=vals(ev.result);if(!v)return;
+    D=v.map(function(r,i){return r&&r[0]?{ig:String(r[0]).trim(),ciudad:r[2]||"",canal:r[3]||"",estado:r[4]||"",ag:pd(r[5]),ult:pd(r[7]),val:pn(r[9]),obs:r[10]||"",row:i+2}:null}).filter(Boolean);
+    var t=ev.result.cache?new Date(ev.result.cache.storedAt):new Date();
+    live="En vivo · Sheet · "+t.toLocaleTimeString("es-CL",{hour:"2-digit",minute:"2-digit"});soft()
+  },{refetchInterval:60000});
+  mcp.watchTool(SRV,"get_values",{spreadsheetId:SID,range:"Ajustes!C13:C17"},function(ev){
+    if(ev.type!=="data")return;
+    var v=vals(ev.result);if(!v||v.length<5)return;
+    var g=function(i){return pn((v[i]||[])[0])};
+    AJ={base:g(0)||AJ.base,meta:g(1)||AJ.meta,metaSem:g(2)||AJ.metaSem,segDias:g(3)||AJ.segDias,plazo:g(4)||AJ.plazo};soft()
+  },{refetchInterval:300000});
+}
+try{claude.use("mcp").then(function(m){if(m)startLive(m)}).catch(function(){})}catch(e){}
+render();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+</body>
+</html>
